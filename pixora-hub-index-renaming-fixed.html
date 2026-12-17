@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111027">
+  <meta name="color-scheme" content="dark">
+  <title>Pixora Hub — Cloud File Uploader & Media Hosting</title>
+  <meta name="description" content="Upload images, videos, documents and files to the cloud with Pixora Hub. Rename files, preview supported media and copy direct links, HTML embeds and Markdown URLs.">
+  <meta name="keywords" content="Pixora Hub, cloud file uploader, image hosting, video hosting, document upload, Cloudinary uploader, file sharing, direct image URL">
+  <meta name="author" content="Pixora Hub">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="googlebot" content="index,follow">
+  <link rel="canonical" href="">
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/b7lci7jw/image/upload/v1797516465/file_000000002884821192395f3998e2cdff.png">
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/b7lci7jw/image/upload/v1797516465/file_000000002884821192395f3998e2cdff.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pixora Hub — Cloud File Uploader">
+  <meta property="og:description" content="Upload, rename, preview and share your files with Pixora Hub.">
+  <meta property="og:image" content="https://res.cloudinary.com/b7lci7jw/image/upload/v1797516465/file_000000002884821192395f3998e2cdff.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pixora Hub — Cloud File Uploader">
+  <meta name="twitter:description" content="A simple cloud uploader for images, videos, documents and more.">
+  <meta name="twitter:image" content="https://res.cloudinary.com/b7lci7jw/image/upload/v1797516465/file_000000002884821192395f3998e2cdff.png">
+  <style>
+    :root{--bg:#0b0a18;--panel:rgba(24,22,48,.78);--panel2:#17152d;--line:rgba(255,255,255,.11);--text:#f7f5ff;--muted:#aaa6c5;--purple:#9b72ff;--cyan:#43d9ee;--pink:#ff70b8;--green:#55e3ae;--danger:#ff7187;--radius:22px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 10% -10%,rgba(132,75,255,.28),transparent 60%),radial-gradient(700px 500px at 100% 10%,rgba(25,190,220,.17),transparent 60%),radial-gradient(800px 600px at 50% 100%,rgba(237,72,153,.12),transparent 60%),var(--bg);background-attachment:fixed}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    a{color:var(--cyan);text-decoration:none}
+    .wrap{width:min(1100px,calc(100% - 30px));margin:auto}
+    header{padding:25px 0 12px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 5px 16px rgba(130,90,255,.28))}
+    .brand-name{font-size:21px;font-weight:850;letter-spacing:-.7px}
+    .brand-name span{color:var(--cyan)}
+    .brand-sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+    .secure{border:1px solid rgba(85,227,174,.25);background:rgba(85,227,174,.08);color:#8bf0c8;border-radius:999px;padding:7px 11px;font-size:12px;white-space:nowrap}
+    .hero{text-align:center;padding:43px 0 28px}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:#d5cbff;font-size:12px}
+    h1{font-size:clamp(34px,7vw,58px);line-height:1.04;letter-spacing:-2px;margin:18px 0 13px}
+    h1 .grad{background:linear-gradient(90deg,#c4a8ff,#55e5f0,#ff8dc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:15px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 20px 70px rgba(0,0,0,.25);backdrop-filter:blur(18px)}
+    .upload-panel{padding:22px}
+    .drop{border:1.5px dashed rgba(177,151,255,.48);border-radius:18px;padding:35px 18px;text-align:center;background:linear-gradient(135deg,rgba(139,92,246,.10),rgba(34,211,238,.06));transition:.2s}
+    .drop.drag{border-color:var(--cyan);background:rgba(67,217,238,.12);transform:scale(.995)}
+    .upload-icon{width:66px;height:66px;margin:0 auto 13px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#8055f6,#24c8dc);font-size:30px;box-shadow:0 12px 35px rgba(104,87,255,.3)}
+    .drop h2{margin:0 0 5px;font-size:21px}
+    .drop p{margin:0 0 17px;color:var(--muted);font-size:13px}
+    .btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;color:#100e20;background:linear-gradient(100deg,#bba1ff,#65e4ee);box-shadow:0 8px 24px rgba(111,105,255,.18);transition:transform .15s,filter .15s}
+    .btn:active{transform:scale(.97)}
+    .btn.secondary{color:var(--text);background:rgba(255,255,255,.07);border:1px solid var(--line);box-shadow:none}
+    .btn.small{padding:8px 11px;font-size:12px;border-radius:9px}
+    .hint{font-size:11px;color:var(--muted);margin-top:13px}
+    #fileInput{display:none}
+    .queue{margin-top:18px;display:none}
+    .queue-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+    .queue-head h3{font-size:15px;margin:0}
+    .queue-list{display:grid;gap:10px}
+    .file-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035)}
+    .thumb{width:54px;height:54px;border-radius:11px;background:#24213d;display:grid;place-items:center;overflow:hidden;font-size:23px;color:#c6baff}
+    .thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+    .file-info{min-width:0}
+    .file-info strong{display:block;font-size:13px;overflow-wrap:anywhere}
+    .file-info small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+    .rename{display:flex;gap:6px;margin-top:7px}
+    .rename input{width:100%;min-width:0;border:1px solid var(--line);background:#100f21;color:var(--text);border-radius:8px;padding:7px 9px;font-size:12px;outline:none}
+    .rename input:focus{border-color:var(--purple)}
+    .remove{border:1px solid var(--line);background:transparent;color:#ff9aaa;border-radius:9px;padding:7px 9px}
+    .progress{height:5px;background:rgba(255,255,255,.09);border-radius:9px;overflow:hidden;margin-top:8px}
+    .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width .2s}
+    .status{font-size:11px;color:var(--muted);margin-top:5px}
+    .result{display:none;margin-top:22px;padding:20px}
+    .result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+    .result-head h2{font-size:19px;margin:0}
+    .success{color:var(--green);font-size:12px}
+    .result-card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px}
+    .preview{min-height:140px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px;text-align:center}
+    .preview img,.preview video{max-width:100%;max-height:220px;object-fit:contain}
+    .preview iframe{width:100%;height:220px;border:0;background:#fff}
+    .details{min-width:0}
+    .details h3{margin:0 0 5px;font-size:15px;overflow-wrap:anywhere}
+    .meta{font-size:11px;color:var(--muted);margin-bottom:12px}
+    .field{margin:10px 0}
+    .field label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}
+    .copyline{display:flex;gap:7px}
+    .copyline input{min-width:0;width:100%;border:1px solid var(--line);background:#100f21;color:#dcd8f2;border-radius:9px;padding:9px;font-size:11px}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+    .section-title{font-size:18px;margin:28px 0 12px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .feature{padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}
+    .feature b{display:block;margin:7px 0 3px;font-size:13px}
+    .feature p{margin:0;color:var(--muted);font-size:11px}
+    .feature .ico{font-size:22px}
+    .notice{margin-top:20px;padding:13px 15px;border-radius:13px;background:rgba(255,193,92,.07);border:1px solid rgba(255,193,92,.18);color:#e8d7ad;font-size:11px}
+    footer{text-align:center;color:var(--muted);font-size:11px;padding:28px 0 35px}
+    .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f4efff;color:#19132b;padding:10px 15px;border-radius:999px;font-size:12px;font-weight:750;box-shadow:0 8px 30px #0008;transition:.25s;z-index:5}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .hidden{display:none!important}
+    @media(max-width:650px){.wrap{width:min(100% - 22px,1100px)}header{padding-top:16px}.brand img{width:45px;height:45px}.brand-name{font-size:18px}.secure{font-size:10px;padding:6px 8px}.hero{padding:34px 0 22px}h1{letter-spacing:-1.5px}.upload-panel{padding:12px}.drop{padding:29px 12px}.file-row{grid-template-columns:43px minmax(0,1fr) auto;gap:9px;padding:10px}.thumb{width:43px;height:43px}.result{padding:14px}.result-card{grid-template-columns:1fr}.preview{min-height:130px}.features{grid-template-columns:1fr 1fr}.actions .btn{flex:1}.result-head{align-items:flex-start}}
+    @media(max-width:390px){.features{grid-template-columns:1fr}.brand-sub{font-size:9px}.secure{max-width:105px;white-space:normal;text-align:center}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebApplication",
+    "name":"Pixora Hub",
+    "applicationCategory":"UtilitiesApplication",
+    "operatingSystem":"Any",
+    "description":"A cloud file uploader for images, videos, documents and other supported files. Rename files, preview supported media and copy shareable URLs."
+  }
+  </script>
+</head>
+<body>
+  <header class="wrap">
+    <div class="top">
+      <div class="brand">
+        <img src="https://res.cloudinary.com/b7lci7jw/image/upload/v1797516465/file_000000002884821192395f3998e2cdff.png" alt="Pixora Hub logo">
+        <div><div class="brand-name">Pixora <span>Hub</span></div><div class="brand-sub">Cloud file workspace</div></div>
+      </div>
+      <div class="secure">🔒 Direct cloud upload</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">✦ SIMPLE · FAST · SHAREABLE</div>
+      <h1>Your files, <span class="grad">connected.</span></h1>
+      <p>Upload images, videos, documents and more. Give each file a custom name, preview supported formats and copy a link ready to share or embed.</p>
+    </section>
+
+    <section class="panel upload-panel" aria-label="File uploader">
+      <div class="drop" id="dropZone">
+        <div class="upload-icon">☁️</div>
+        <h2>Drop your files here</h2>
+        <p>or select files from your device</p>
+        <button class="btn" id="browseBtn" type="button">＋ Choose files</button>
+        <input id="fileInput" type="file" multiple>
+        <div class="hint">Images · Videos · PDFs · Documents · Other Cloudinary-supported files</div>
+      </div>
+      <div class="queue" id="queue">
+        <div class="queue-head"><h3>Selected files <span id="queueCount"></span></h3><div class="actions" style="margin:0"><button class="btn secondary small" id="clearBtn" type="button">Clear all</button><button class="btn small" id="uploadBtn" type="button">Upload files ↑</button></div></div>
+        <div class="queue-list" id="queueList"></div>
+      </div>
+    </section>
+
+    <section class="panel result" id="result">
+      <div class="result-head"><h2>Upload complete</h2><span class="success">● Hosted on Cloudinary</span></div>
+      <div class="result-card">
+        <div class="preview" id="preview">Preview</div>
+        <div class="details">
+          <h3 id="resultName"></h3>
+          <div class="meta" id="resultMeta"></div>
+          <div class="field"><label>Direct file URL</label><div class="copyline"><input id="urlOut" readonly><button class="btn small copy" data-copy="urlOut">Copy</button></div></div>
+          <div class="field"><label>HTML embed</label><div class="copyline"><input id="htmlOut" readonly><button class="btn small copy" data-copy="htmlOut">Copy</button></div></div>
+          <div class="field"><label>Markdown link</label><div class="copyline"><input id="mdOut" readonly><button class="btn small copy" data-copy="mdOut">Copy</button></div></div>
+          <div class="actions"><a class="btn small" id="openLink" href="#" target="_blank" rel="noopener">Open file ↗</a><button class="btn secondary small" id="uploadAnother" type="button">Upload another</button></div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Everything in one simple workspace</h2>
+    <section class="features">
+      <div class="feature"><div class="ico">🖼️</div><b>Media previews</b><p>Preview images, videos and supported PDF files after upload.</p></div>
+      <div class="feature"><div class="ico">✏️</div><b>Custom filenames</b><p>Rename each file before sending it to cloud storage.</p></div>
+      <div class="feature"><div class="ico">🔗</div><b>Ready-to-copy links</b><p>Copy direct URLs, HTML image embeds and Markdown links.</p></div>
+    </section>
+    <div class="notice"><strong>Upload note:</strong> Files are sent directly from your browser to Cloudinary using the configured unsigned preset. This page does not store files on its own server. Your Cloudinary preset is publicly usable, so restrict allowed formats and upload limits in Cloudinary settings. Account limits still apply.</div>
+  </main>
+
+  <footer class="wrap">© <span id="year"></span> Pixora Hub · Powered by Cloudinary</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const CLOUD_NAME = "b7lci7jw";
+  const UPLOAD_PRESET = "pixorahub";
+  const MAX_FILE_MB = 100; // Browser-side convenience limit; Cloudinary account limits also apply.
+  const $ = (id) => document.getElementById(id);
+  const state = [];
+  let toastTimer;
+
+  $("year").textContent = new Date().getFullYear();
+  $("browseBtn").addEventListener("click", () => $("fileInput").click());
+  $("fileInput").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+  $("clearBtn").addEventListener("click", () => { state.splice(0); renderQueue(); });
+  $("uploadAnother").addEventListener("click", () => { $("result").style.display = "none"; $("fileInput").click(); });
+  $("uploadBtn").addEventListener("click", uploadAll);
+
+  const dz = $("dropZone");
+  ["dragenter","dragover"].forEach(ev => dz.addEventListener(ev, e => {e.preventDefault(); dz.classList.add("drag");}));
+  ["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => {e.preventDefault(); dz.classList.remove("drag");}));
+  dz.addEventListener("drop", e => addFiles(e.dataTransfer.files));
+
+  function toast(message) {
+    $("toast").textContent = message;
+    $("toast").classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2400);
+  }
+  function formatBytes(bytes) {
+    if (!bytes) return "0 B";
+    const units = ["B","KB","MB","GB"];
+    const i = Math.min(Math.floor(Math.log(bytes)/Math.log(1024)), units.length-1);
+    return (bytes/Math.pow(1024,i)).toFixed(i ? 2 : 0) + " " + units[i];
+  }
+  function safeBaseName(name) {
+    return name.replace(/\.[^.]+$/, "").normalize("NFKD").replace(/[^\w.-]+/g, "-").replace(/-+/g,"-").replace(/^[.-]+|[.-]+$/g,"").slice(0,120) || "uploaded-file";
+  }
+  function addFiles(fileList) {
+    const incoming = Array.from(fileList || []);
+    if (!incoming.length) return;
+    incoming.forEach(file => {
+      if (file.size > MAX_FILE_MB * 1024 * 1024) {
+        toast(file.name + " exceeds the " + MAX_FILE_MB + " MB page limit.");
+        return;
+      }
+      state.push({file, name:file.name, status:"Ready", progress:0, busy:false});
+    });
+    renderQueue();
+  }
+  function renderQueue() {
+    $("queue").style.display = state.length ? "block" : "none";
+    $("queueCount").textContent = "(" + state.length + ")";
+    $("uploadBtn").disabled = !state.some(x => !x.busy && x.status === "Ready");
+    $("uploadBtn").style.opacity = $("uploadBtn").disabled ? ".5" : "1";
+    const list = $("queueList");
+    list.innerHTML = "";
+    state.forEach((item, index) => {
+      const row = document.createElement("div");
+      row.className = "file-row";
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      if (item.file.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(item.file);
+        img.alt = "";
+        thumb.appendChild(img);
+      } else {
+        thumb.textContent = item.file.type.startsWith("video/") ? "🎬" : item.file.type === "application/pdf" ? "📕" : "📄";
+      }
+      const info = document.createElement("div");
+      info.className = "file-info";
+      const title = document.createElement("strong");
+      title.textContent = item.file.name;
+      const meta = document.createElement("small");
+      meta.textContent = formatBytes(item.file.size) + " · " + (item.file.type || "Unknown file type");
+      const rename = document.createElement("div");
+      rename.className = "rename";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = item.name;
+      input.setAttribute("aria-label","Rename " + item.file.name);
+      input.addEventListener("input", () => { item.name = input.value; });
+      rename.appendChild(input);
+      info.append(title, meta, rename);
+      const side = document.createElement("div");
+      const remove = document.createElement("button");
+      remove.className = "remove";
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.title = "Remove file";
+      remove.disabled = item.busy;
+      remove.addEventListener("click", () => { state.splice(index,1); renderQueue(); });
+      side.appendChild(remove);
+      const progress = document.createElement("div");
+      progress.className = "progress";
+      const bar = document.createElement("span");
+      bar.style.width = item.progress + "%";
+      progress.appendChild(bar);
+      const status = document.createElement("div");
+      status.className = "status";
+      status.textContent = item.status;
+      info.append(progress,status);
+      row.append(thumb,info,side);
+      list.appendChild(row);
+    });
+  }
+  function uploadOne(item) {
+    return new Promise((resolve,reject) => {
+      // The edited queue name is authoritative. Do not silently fall back to File.name.
+      const filename = String(item.name ?? "").trim();
+      if (!filename || !/\\.[a-z0-9]{1,12}$/i.test(filename)) {
+        reject(new Error("Enter a filename with its extension, for example testing.png."));
+        return;
+      }
+      const isImage = item.file.type.startsWith("image/");
+      const isVideo = item.file.type.startsWith("video/");
+      const resourceType = (isImage || isVideo) ? "auto" : "raw";
+      const publicId = safeBaseName(filename);
+      const form = new FormData();
+      form.append("file", item.file);
+      form.append("upload_preset", UPLOAD_PRESET);
+      form.append("folder", "Pixora-Hub");
+      // public_id sets the Cloudinary asset ID; filename_override replaces
+      // the original client filename metadata with the user's renamed filename.
+      form.append("public_id", resourceType === "raw" ? filename : publicId);
+      form.append("filename_override", filename);
+
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/${resourceType}/upload`);
+      xhr.upload.onprogress = e => {
+        if (e.lengthComputable) {
+          item.progress = Math.round((e.loaded/e.total)*100);
+          item.status = "Uploading " + item.progress + "%";
+          renderQueue();
+        }
+      };
+      xhr.onload = () => {
+        let data = {};
+        try { data = JSON.parse(xhr.responseText); } catch {}
+        if (xhr.status >= 200 && xhr.status < 300 && data.secure_url) {
+          item.progress = 100;
+          item.status = "Uploaded";
+          item.busy = false;
+          renderQueue();
+          resolve({...data, originalName:filename});
+        } else {
+          const msg = data.error && data.error.message ? data.error.message : "Upload failed (HTTP " + xhr.status + "). Check the preset and Cloudinary restrictions.";
+          item.busy = false; item.status = "Failed: " + msg; renderQueue(); reject(new Error(msg));
+        }
+      };
+      xhr.onerror = () => { item.busy = false; item.status = "Network error"; renderQueue(); reject(new Error("Network error while uploading.")); };
+      xhr.onabort = () => { item.busy = false; item.status = "Cancelled"; renderQueue(); reject(new Error("Upload cancelled.")); };
+      xhr.send(form);
+    });
+  }
+  async function uploadAll() {
+    const ready = state.filter(x => !x.busy && x.status === "Ready");
+    if (!ready.length) return;
+    $("uploadBtn").disabled = true;
+    let lastSuccess = null;
+    for (const item of ready) {
+      item.busy = true;
+      item.status = "Preparing";
+      renderQueue();
+      try {
+        lastSuccess = await uploadOne(item);
+        showResult(lastSuccess);
+      } catch (err) {
+        toast(err.message);
+      }
+    }
+    $("uploadBtn").disabled = false;
+    renderQueue();
+    if (lastSuccess) toast("Upload completed successfully.");
+  }
+  function showResult(data) {
+    const url = data.secure_url;
+    const name = data.originalName || data.original_filename || data.public_id;
+    $("result").style.display = "block";
+    $("resultName").textContent = name;
+    $("resultMeta").textContent = (data.resource_type || "file") + " · " + (data.format || "file") + " · " + formatBytes(data.bytes || 0);
+    $("urlOut").value = url;
+    const safeName = name.replace(/[<>&"]/g, "");
+    if (data.resource_type === "image") {
+      $("htmlOut").value = `<img src="${url}" alt="${safeName}" loading="lazy">`;
+    } else if (data.resource_type === "video") {
+      $("htmlOut").value = `<video src="${url}" controls playsinline></video>`;
+    } else {
+      $("htmlOut").value = `<a href="${url}" target="_blank" rel="noopener">${safeName}</a>`;
+    }
+    $("mdOut").value = `[${name.replace(/[\[\]]/g, "")}](${url})`;
+    $("openLink").href = url;
+    const preview = $("preview");
+    preview.innerHTML = "";
+    if (data.resource_type === "image" || (data.format && ["jpg","jpeg","png","gif","webp","avif","svg"].includes(data.format.toLowerCase()))) {
+      const img = document.createElement("img"); img.src = url; img.alt = name; preview.appendChild(img);
+    } else if (data.resource_type === "video") {
+      const video = document.createElement("video"); video.src = url; video.controls = true; preview.appendChild(video);
+    } else if (data.format === "pdf" || /\.pdf($|\?)/i.test(url)) {
+      const frame = document.createElement("iframe"); frame.src = url; frame.title = "PDF preview"; preview.appendChild(frame);
+    } else {
+      preview.textContent = "📄 File uploaded. Preview is not available for this format.";
+    }
+    $("result").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  document.addEventListener("click", async e => {
+    const btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    const input = $(btn.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(input.value);
+      toast("Copied to clipboard.");
+    } catch {
+      input.select(); document.execCommand("copy"); toast("Copied.");
+    }
+  });
+})();
+</script>
+</body>
+</html>
